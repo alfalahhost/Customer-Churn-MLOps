@@ -1,0 +1,26 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+
+# DVC cache
+.dvc/cache/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
