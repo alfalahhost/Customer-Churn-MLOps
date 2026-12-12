@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/Telco-Customer-Churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+    - path: src/preprocess.py
+      hash: md5
+      md5: 4a832672a4eca1134ec481f51a9cb49e
+      size: 2288
+    outs:
+    - path: data/processed/pipeline
+      hash: md5
+      md5: 3af23b74ff53ad14cae3ca803b6bf4fb.dir
+      size: 504909
+      nfiles: 6
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/pipeline
+      hash: md5
+      md5: 3af23b74ff53ad14cae3ca803b6bf4fb.dir
+      size: 504909
+      nfiles: 6
+    - path: src/train.py
+      hash: md5
+      md5: 032e2dbf77725f84d0873b41a2ca7761
+      size: 12176
+    outs:
+    - path: models
+      hash: md5
+      md5: 6d820f4cbac815ca94f95cf5defae825.dir
+      size: 459772
+      nfiles: 2
+    - path: reports
+      hash: md5
+      md5: c3988eef8259da004ab1fae7f33603b7.dir
+      size: 885
+      nfiles: 1
