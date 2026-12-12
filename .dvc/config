@@ -1,0 +1,4 @@
+[core]
+    remote = mydrive
+['remote "mydrive"']
+    url = /content/drive/MyDrive/Customer-Churn-DVC-Storage
